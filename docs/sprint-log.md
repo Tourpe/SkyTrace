@@ -179,3 +179,89 @@ from mock data with no hardware or internet dependency.
 
 Add a small next-step enhancement while preserving mock mode and strict
 hardware-isolation boundaries.
+
+---
+
+## Sprint Entry
+
+### Sprint ID
+
+Sprint 2
+
+### Sprint Goal
+
+Add a local configuration file and startup-time config validation while
+preserving the existing mock aircraft card and hardware-independent workflow.
+
+### Completed Work
+
+- Added local config file: `config/default.json`
+- Added config package marker: `src/config/__init__.py`
+- Added config loader and validation: `src/config/loader.py`
+- Updated startup flow in `src/app/main.py` to read config before rendering
+- Added config loader tests: `tests/test_config_loader.py`
+- Updated mock-card tests to cover config-backed mock startup
+- Updated `src/config/README.md` and root `README.md` for Sprint 2 usage
+
+### Acceptance Check Results
+
+- App starts locally without hardware: PASS
+- App reads config from local file during startup: PASS
+- Config includes required Sprint 2 fields: PASS
+- Mock aircraft card remains visible when mode is `mock`: PASS
+- Card source still shows `mock data`: PASS
+- Missing config shows clear error: PASS
+- Invalid config shows clear validation error: PASS
+- Config logic remains under `src/config/`: PASS
+- Startup remains under `src/app/`: PASS
+- Display rendering remains under `src/display/`: PASS
+- Beginner-friendly docs updated: PASS
+- Verification provided (tests + manual): PASS
+
+### Acceptance Criteria Mapping Table
+
+| Spec Criterion | Evidence | Result |
+|---|---|---|
+| Local start without hardware | `python -m src.app.main` runs with no devices connected | PASS |
+| Reads config file on startup | `src/app/main.py` calls `load_application_config()` | PASS |
+| Required settings present | `config/default.json` includes the five Sprint 2 settings | PASS |
+| Mock mode preserved | Valid config with `mode: mock` still renders the mock card | PASS |
+| Source label preserved | Rendered card still includes `Source: mock data` | PASS |
+| Missing config handled clearly | Loader raises clear missing-file error | PASS |
+| Invalid config handled clearly | Loader rejects invalid mode, units, coordinates, and refresh interval | PASS |
+| Config logic separated | Config parsing stays in `src/config/loader.py` | PASS |
+| Startup logic separated | Startup orchestration remains in `src/app/main.py` | PASS |
+| Display logic separated | Rendering remains in `src/display/aircraft_card.py` | PASS |
+| Docs updated | `README.md` and `src/config/README.md` explain config flow | PASS |
+| Verification path provided | Automated tests plus README manual steps | PASS |
+
+### Manual Verification Evidence
+
+1. Ran `python3 -m unittest tests/test_config_loader.py tests/test_mock_aircraft_card.py`.
+2. Confirmed all 9 tests passed.
+3. Ran `python -m src.app.main` from repository root.
+4. Confirmed output shows `SkyTrace Sprint 2` and `Mode: mock`.
+5. Confirmed one aircraft card rendered with source `mock data`.
+6. Confirmed missing and invalid config steps are documented in `README.md`.
+
+### Deferred Items
+
+- Live ADS-B reception and USB receiver integration
+- Sample ADS-B parsing
+- External APIs and internet-backed data
+- Maps and nearest-aircraft logic
+- Raspberry Pi auto-start and deployment automation
+- LED strip/ring behavior
+- Settings UI
+
+### Risks and Open Questions
+
+- Future non-mock modes should be added without weakening the current clear
+	startup validation messages.
+- If config settings expand in later sprints, documentation should stay short
+	and beginner-focused.
+
+### Next Sprint Focus
+
+Build the next small behavior slice on top of the config-backed mock startup
+without introducing hardware or live data dependencies.

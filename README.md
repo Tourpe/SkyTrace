@@ -5,17 +5,19 @@ The long-term target is a Raspberry Pi connected to a display and an ADS-B USB
 receiver, but this repository starts with a safe baseline that does not require
 hardware.
 
-## Sprint 1 Status
+## Sprint 2 Status
 
-Sprint 1 delivers the first visible, working SkyTrace slice.
+Sprint 2 adds local configuration loading while preserving the Sprint 1 mock
+aircraft card.
 
-Current Sprint 1 feature:
-- One static aircraft information card rendered from local mock data
-- Explicit source label: `mock data`
-- Startup logic under `src/app/`
-- Display logic under `src/display/`
+Current Sprint 2 feature:
+- Startup reads local settings from `config/default.json`
+- Supported mode remains `mock`
+- The aircraft card still renders from local mock data
+- Configuration logic lives under `src/config/`
+- No ADS-B hardware, APIs, maps, or internet access are required
 
-### Run Sprint 1 Locally
+### Run Sprint 2 Locally
 
 Requirements:
 - Python 3.11 or newer
@@ -27,16 +29,60 @@ python -m src.app.main
 ```
 
 Expected output:
-- A header with `SkyTrace Sprint 1`
-- A line showing `Mode: mock data`
-- One aircraft card containing callsign, type (or N/A), altitude, speed,
-  heading, distance, last updated time, and source label
+- A header with `SkyTrace Sprint 2`
+- A line showing `Mode: mock`
+- One aircraft card with source label `mock data`
 
-### Verify Sprint 1 (Manual)
+### Edit the Sprint 2 Config
+
+Config file location:
+- `config/default.json`
+
+Settings in Sprint 2:
+- `mode`: keep this as `mock`
+- `home_latitude`: your home latitude value
+- `home_longitude`: your home longitude value
+- `display_units`: keep this as `nautical`
+- `refresh_interval_seconds`: a number greater than `0`
+
+Edit-and-run flow:
+1. Open `config/default.json`.
+2. Change one supported value.
+3. Save the file.
+4. Run `python -m src.app.main`.
+5. Confirm the app still starts and renders one aircraft card.
+
+### Verify Sprint 2 (Manual)
+
+1. Open the repository in VS Code.
+2. Confirm `config/default.json` exists.
+3. Run `python -m src.app.main`.
+4. Confirm the output shows `SkyTrace Sprint 2`.
+5. Confirm the output shows `Mode: mock`.
+6. Confirm exactly one aircraft card is shown and its source line says `mock data`.
+7. Open `config/default.json` and change a supported value such as `refresh_interval_seconds`.
+8. Run `python -m src.app.main` again and confirm startup still succeeds.
+9. Change one config value to an invalid value such as `display_units: "metric"`.
+10. Run `python -m src.app.main` and confirm the app exits with a clear config error.
+11. Restore the valid file contents.
+12. Temporarily rename `config/default.json`, run `python -m src.app.main`, and confirm the app exits with a clear missing-file error.
+13. Restore `config/default.json`.
+
+## Sprint 1 Status
+
+Sprint 1 delivered the first visible, working SkyTrace slice.
+
+Current Sprint 1 feature:
+- One static aircraft information card rendered from local mock data
+- Explicit source label: `mock data`
+- Startup logic under `src/app/`
+- Display logic under `src/display/`
+
+### Sprint 1 Historical Verification
 
 1. Open the repository in VS Code.
 2. Run `python -m src.app.main`.
-3. Confirm exactly one aircraft card is shown.
+3. Confirm the Sprint 1 implementation showed exactly one aircraft card.
 4. Confirm the card includes:
 	- callsign or flight number
 	- altitude
@@ -54,6 +100,12 @@ Expected output:
 - `src/app/main.py`: startup flow for Sprint 1
 - `src/app/mock_aircraft_data.py`: local static mock aircraft payload
 - `src/display/aircraft_card.py`: card rendering and display formatting
+
+### Sprint 2 File Responsibilities
+
+- `src/config/loader.py`: configuration loading and validation for Sprint 2
+- `src/app/main.py`: startup flow that reads config and then renders the mock card
+- `src/display/aircraft_card.py`: card rendering only, with no config parsing logic
 
 ### Sprint 1 Out of Scope
 
@@ -110,6 +162,9 @@ See planning artifacts in:
 - specs/002-static-aircraft-card/spec.md
 - specs/002-static-aircraft-card/plan.md
 - specs/002-static-aircraft-card/tasks.md
+- specs/003-config-mock-mode/spec.md
+- specs/003-config-mock-mode/plan.md
+- specs/003-config-mock-mode/tasks.md
 
 ## Repository Structure
 
@@ -119,6 +174,7 @@ See planning artifacts in:
 - src/display/: display layer placeholder
 - src/adsb/: ADS-B domain placeholder
 - src/config/: configuration layer placeholder
+- config/: local startup configuration files
 - src/hardware/: hardware integration boundary placeholder
 - tests/: future automated/manual test assets
 

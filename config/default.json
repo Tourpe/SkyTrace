@@ -1,0 +1,7 @@
+{
+  "mode": "mock",
+  "home_latitude": 33.6407,
+  "home_longitude": -84.4277,
+  "display_units": "nautical",
+  "refresh_interval_seconds": 5
+}
