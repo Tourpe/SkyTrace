@@ -3,6 +3,7 @@
 Purpose:
 - Holds top-level application flow and orchestration logic.
 
-Sprint 0 status:
-- Directory exists for structure only.
-- No runtime implementation in this sprint.
+Current status:
+- Sprint 1 includes startup logic in `main.py`.
+- Mock data source is provided in `mock_aircraft_data.py`.
+- This layer remains hardware-independent in Sprint 1.

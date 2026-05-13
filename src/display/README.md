@@ -3,6 +3,7 @@
 Purpose:
 - Holds display rendering and presentation logic.
 
-Sprint 0 status:
-- Directory exists for structure only.
-- No UI implementation in this sprint.
+Current status:
+- Sprint 1 includes `aircraft_card.py` for rendering one readable aircraft card.
+- Rendering is fed by mock data from the app layer.
+- Hardware-specific logic is intentionally excluded from this layer.

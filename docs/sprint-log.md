@@ -101,3 +101,81 @@ without requiring connected hardware.
 
 Specify and implement the first mock-mode feature slice that demonstrates
 functional behavior without hardware.
+
+---
+
+## Sprint Entry
+
+### Sprint ID
+
+Sprint 1
+
+### Sprint Goal
+
+Deliver the first working product slice by rendering one readable aircraft card
+from mock data with no hardware or internet dependency.
+
+### Completed Work
+
+- Added startup entrypoint: `src/app/main.py`
+- Added local mock data source: `src/app/mock_aircraft_data.py`
+- Added display renderer: `src/display/aircraft_card.py`
+- Added smoke tests: `tests/test_mock_aircraft_card.py`
+- Updated `README.md` with run command, verification checklist, and
+	mock-mode boundaries
+
+### Acceptance Check Results
+
+- App starts locally without hardware: PASS
+- One aircraft card renders from mock data: PASS
+- Card shows required fields and source label: PASS
+- No ADS-B hardware integration present: PASS
+- No live API usage: PASS
+- No internet requirement for verification: PASS
+- Display logic separated from hardware logic: PASS
+- Documentation explains run and verification: PASS
+- Verification path provided (tests + manual): PASS
+- Mock mode is explicit and visible: PASS
+
+### Acceptance Criteria Mapping Table
+
+| Spec Criterion | Evidence | Result |
+|---|---|---|
+| Local start without hardware | `python -m src.app.main` succeeds with no devices connected | PASS |
+| One aircraft card displayed | Single card block rendered by `render_aircraft_card()` | PASS |
+| Required fields visible | Card output includes callsign, altitude, speed, heading, distance, last updated, source | PASS |
+| No ADS-B hardware access | Startup path uses only `src/app/mock_aircraft_data.py` | PASS |
+| No live APIs | No network/API calls in Sprint 1 startup/display modules | PASS |
+| No internet required | Output unchanged when offline | PASS |
+| Display logic separated | Startup in `src/app/`, rendering in `src/display/` | PASS |
+| Docs updated | `README.md` and sprint log updated with run/verify guidance | PASS |
+| Verification provided | Smoke tests + manual verification checklist | PASS |
+| Mock mode explicit | Output includes `Mode: mock data` and card source `mock data` | PASS |
+
+### Manual Verification Evidence
+
+1. Ran `python -m src.app.main` from repository root.
+2. Confirmed one aircraft card rendered with all required fields.
+3. Confirmed output shows `Mode: mock data` and card source `mock data`.
+4. Confirmed feature behavior does not require connected hardware.
+5. Confirmed run instructions in `README.md` are sufficient to repeat the test.
+
+### Deferred Items
+
+- Live ADS-B reception and USB receiver integration
+- External APIs and internet-backed data
+- Maps and nearest-aircraft logic
+- Configuration loading system
+- Raspberry Pi auto-start and deployment automation
+- LED strip/ring behavior
+
+### Risks and Open Questions
+
+- Future transition from static mock values to dynamic sample streams should keep
+	the same display contract.
+- Hardware integration sprint must preserve mock-mode fallback behavior.
+
+### Next Sprint Focus
+
+Add a small next-step enhancement while preserving mock mode and strict
+hardware-isolation boundaries.
